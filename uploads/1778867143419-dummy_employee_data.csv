@@ -1,0 +1,23 @@
+employee_code,full_name,gender,birth_date,email,phone_number,address,city,province,division,position,salary,employment_status,join_date,education,marital_status
+EMP001,Employee 1,Male,1991-02-15,employee1@company.com,08123000001,Jl. Contoh No. 1,Surabaya,Jawa Tengah,Creative,Staff,11655728,Active,2026-04-15,D3,Married
+EMP002,Employee 2,Female,1992-03-15,employee2@company.com,08123000002,Jl. Contoh No. 2,Jakarta,Jawa Tengah,HR,Supervisor,8865114,Active,2026-03-16,S2,Single
+EMP003,Employee 3,Female,1993-04-15,employee3@company.com,08123000003,Jl. Contoh No. 3,Bandung,Jawa Tengah,Creative,Staff,4237351,Active,2026-02-14,S1,Single
+EMP004,Employee 4,Male,1994-05-15,employee4@company.com,08123000004,Jl. Contoh No. 4,Bogor,Jawa Tengah,IT,Supervisor,9651569,Active,2026-01-15,S2,Married
+EMP005,Employee 5,Male,1995-06-15,employee5@company.com,08123000005,Jl. Contoh No. 5,Surabaya,Jawa Tengah,Finance,Staff,9795194,Active,2025-12-16,S2,Married
+EMP006,Employee 6,Male,1996-07-15,employee6@company.com,08123000006,Jl. Contoh No. 6,Bekasi,Jawa Tengah,IT,Manager,8336900,Inactive,2025-11-16,S1,Married
+EMP007,Employee 7,Male,1997-08-15,employee7@company.com,08123000007,Jl. Contoh No. 7,Jakarta,Jawa Tengah,HR,Staff,5784282,Active,2025-10-17,S2,Single
+EMP008,Employee 8,Female,1998-09-15,employee8@company.com,08123000008,Jl. Contoh No. 8,Bogor,Jawa Tengah,Marketing,Analyst,5811506,Inactive,2025-09-17,D3,Single
+EMP009,Employee 9,Female,1999-01-15,employee9@company.com,08123000009,Jl. Contoh No. 9,Bogor,Jawa Tengah,Finance,Staff,8452387,Inactive,2025-08-18,S2,Married
+EMP010,Employee 10,Male,1990-02-15,employee10@company.com,08123000010,Jl. Contoh No. 10,Bogor,Jawa Tengah,IT,Staff,5737347,Inactive,2025-07-19,S1,Married
+EMP011,Employee 11,Female,1991-03-15,employee11@company.com,08123000011,Jl. Contoh No. 11,Bandung,Jawa Tengah,Creative,Supervisor,4015095,Inactive,2025-06-19,S2,Married
+EMP012,Employee 12,Female,1992-04-15,employee12@company.com,08123000012,Jl. Contoh No. 12,Surabaya,Jawa Tengah,Finance,Staff,4730294,Inactive,2025-05-20,D3,Single
+EMP013,Employee 13,Female,1993-05-15,employee13@company.com,08123000013,Jl. Contoh No. 13,Bekasi,Jawa Tengah,Finance,Designer,11213682,Inactive,2025-04-20,S1,Single
+EMP014,Employee 14,Female,1994-06-15,employee14@company.com,08123000014,Jl. Contoh No. 14,Bogor,Jawa Tengah,HR,Manager,11017578,Inactive,2025-03-21,S1,Married
+EMP015,Employee 15,Male,1995-07-15,employee15@company.com,08123000015,Jl. Contoh No. 15,Semarang,Jawa Tengah,Finance,Analyst,9624384,Inactive,2025-02-19,D3,Married
+EMP016,Employee 16,Male,1996-08-15,employee16@company.com,08123000016,Jl. Contoh No. 16,Jakarta,Jawa Tengah,Creative,Designer,4395787,Active,2025-01-20,S1,Married
+EMP017,Employee 17,Male,1997-09-15,employee17@company.com,08123000017,Jl. Contoh No. 17,Bekasi,Jawa Tengah,Creative,Analyst,9834777,Active,2024-12-21,S2,Single
+EMP018,Employee 18,Female,1998-01-15,employee18@company.com,08123000018,Jl. Contoh No. 18,Surabaya,Jawa Tengah,Marketing,Staff,6544281,Inactive,2024-11-21,D3,Married
+EMP019,Employee 19,Female,1999-02-15,employee19@company.com,08123000019,Jl. Contoh No. 19,Bogor,Jawa Tengah,Finance,Manager,10926447,Active,2024-10-22,SMA,Married
+EMP020,Employee 20,Female,1990-03-15,employee20@company.com,08123000020,Jl. Contoh No. 20,Jakarta,Jawa Tengah,Finance,Analyst,4255128,Active,2024-09-22,D3,Married
+EMP021,Employee 21,Male,1991-04-15,employee21@company.com,08123000021,Jl. Contoh No. 21,Bogor,Jawa Tengah,Marketing,Designer,4414066,Active,2024-08-23,S1,Single
+EMP022,Employee 22,Male,1992-05-15,employee22@company.com,08123000022,Jl. Contoh No. 22,Surabaya,Jawa Tengah,HR,Supervisor,11481717,Inactive,2024-07-24,S1,Single

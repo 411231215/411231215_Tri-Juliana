@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Register</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      * {
+        max-width: 100%;
+      }
+
+      table {
+        width: 100%;
+      }
+
+      img {
+        max-width: 100%;
+      }
+    </style>
+  </head>
+
+  <body class="bg-light">
+    <div
+      class="container d-flex justify-content-center align-items-center"
+      style="min-height: 100vh"
+    >
+      <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 500px">
+        <!-- TITLE -->
+        <div class="text-center mb-4">
+          <h1 class="fw-bold text-success">REGISTER</h1>
+
+          <p class="text-muted">Employee Management System</p>
+        </div>
+
+        <!-- FORM -->
+        <form
+          action="/register"
+          method="POST"
+          onsubmit="return validatePassword();"
+        >
+          <!-- USERNAME -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Username </label>
+
+            <input
+              type="text"
+              name="username"
+              class="form-control rounded-3"
+              placeholder="Masukkan username"
+              required
+            />
+          </div>
+
+          <!-- EMAIL -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Email </label>
+
+            <input
+              type="email"
+              name="email"
+              class="form-control rounded-3"
+              placeholder="Masukkan email"
+              required
+            />
+          </div>
+
+          <!-- ROLE -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Role </label>
+
+            <select name="role" class="form-select rounded-3">
+              <option value="Employee">Employee</option>
+
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="mb-3">
+            <label class="form-label fw-semibold"> Password </label>
+
+            <div class="input-group">
+              <input
+                type="password"
+                name="password"
+                id="password"
+                class="form-control rounded-start-3"
+                placeholder="Masukkan password"
+                required
+              />
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword('password')"
+              >
+                <i class="bi bi-eye-fill"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONFIRM PASSWORD -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold"> Confirm Password </label>
+
+            <div class="input-group">
+              <input
+                type="password"
+                id="confirm_password"
+                class="form-control rounded-start-3"
+                placeholder="Konfirmasi password"
+                required
+              />
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword('confirm_password')"
+              >
+                <i class="bi bi-eye-fill"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- BUTTON -->
+          <button class="btn btn-success w-100 rounded-3 fw-semibold">
+            Register
+          </button>
+        </form>
+
+        <!-- LOGIN -->
+        <div class="text-center mt-4">
+          <a href="/login" class="text-decoration-none">
+            Sudah punya akun? Login
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function togglePassword(id) {
+        const input = document.getElementById(id);
+
+        if (input.type === "password") {
+          input.type = "text";
+        } else {
+          input.type = "password";
+        }
+      }
+
+      function validatePassword() {
+        const password = document.getElementById("password").value;
+
+        const confirmPassword =
+          document.getElementById("confirm_password").value;
+
+        if (password !== confirmPassword) {
+          alert("Password tidak sama!");
+
+          return false;
+        }
+
+        return true;
+      }
+    </script>
+  </body>
+</html>

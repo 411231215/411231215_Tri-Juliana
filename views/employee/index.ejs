@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Employee</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+
+        html,
+        body{
+            overflow-x: hidden;
+        }
+
+        body{
+            background: #f5f7fb;
+        }
+
+        *{
+            max-width: 100%;
+        }
+
+        table{
+            width: 100%;
+        }
+
+        img{
+            max-width: 100%;
+        }
+
+        .sidebar{
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg, #111827, #1f2937);
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 20px 16px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2{
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .sidebar .nav-link{
+            color: white;
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            font-size: 18px;
+        }
+
+        .sidebar .nav-link:hover{
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .main-content{
+            margin-left: 240px;
+            padding: 35px;
+            width: calc(100% - 240px);
+        }
+
+        .employee-table th,
+        .employee-table td{
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .employee-table td{
+            font-size: 14px;
+        }
+
+        .table-responsive{
+            overflow-x: auto;
+        }
+
+        .action-btn{
+            margin-bottom: 5px;
+            width: 75px;
+        }
+
+        .employee-card{
+            border: none;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .search-box{
+            border-radius: 16px;
+            height: 55px;
+        }
+
+        .table thead{
+            background: #111827;
+            color: white;
+        }
+
+        .table thead th{
+            padding: 16px;
+        }
+
+        .table tbody td{
+            padding: 18px 14px;
+        }
+
+        .badge{
+            font-size: 13px;
+            padding: 8px 12px;
+        }
+
+        .btn{
+            border-radius: 12px;
+        }
+
+        @media(max-width: 991px){
+
+            .sidebar{
+                width: 100%;
+                min-height: auto;
+                position: relative;
+            }
+
+            .main-content{
+                margin-left: 0;
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar text-white">
+
+    <h2>
+        Employee <br>
+        App
+    </h2>
+
+    <ul class="nav flex-column">
+
+        <li class="nav-item">
+
+            <a href="/dashboard" class="nav-link">
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a href="/employee" class="nav-link">
+                <i class="bi bi-people-fill me-2"></i>
+                Employee
+            </a>
+
+        </li>
+
+        <% if(user.role === "Admin") { %>
+
+        <li class="nav-item">
+
+            <a href="/upload" class="nav-link">
+                <i class="bi bi-upload me-2"></i>
+                Upload CSV/Excel
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a href="/export/excel" class="nav-link">
+                <i class="bi bi-file-earmark-excel me-2"></i>
+                Export Excel
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a href="/export/pdf" class="nav-link">
+                <i class="bi bi-file-earmark-pdf me-2"></i>
+                Export PDF
+            </a>
+
+        </li>
+
+        <% } %>
+
+        <li class="nav-item mt-5">
+
+            <a href="/logout" class="nav-link text-danger">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Logout
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h1 class="fw-bold text-primary display-4">
+                Data Karyawan
+            </h1>
+
+            <p class="text-muted fs-4">
+                Employee Management System
+            </p>
+
+        </div>
+
+        <% if(user.role === "Admin") { %>
+
+        <a
+          href="/employee/create"
+          class="btn btn-success px-4 py-3"
+        >
+
+            <i class="bi bi-plus-circle"></i>
+            Tambah Employee
+
+        </a>
+
+        <% } %>
+
+    </div>
+
+    <!-- CARD -->
+    <div class="card employee-card p-4">
+
+        <!-- SEARCH -->
+        <form
+          action="/employee"
+          method="GET"
+          class="mb-4 d-flex gap-3"
+        >
+
+            <input
+              type="text"
+              name="search"
+              class="form-control search-box"
+              placeholder="Cari employee..."
+              value="<%= search %>"
+            >
+
+            <button class="btn btn-primary px-4">
+
+                Search
+
+            </button>
+
+        </form>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table
+              class="table table-bordered table-hover align-middle employee-table"
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Code</th>
+                        <th>Nama</th>
+                        <th>Gender</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Divisi</th>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th>Join Date</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% if(employees.length > 0) { %>
+
+                        <% employees.forEach(employee => { %>
+
+                            <tr>
+
+                                <td>
+                                    <%= employee.id %>
+                                </td>
+
+                                <td>
+                                    <%= employee.employee_code %>
+                                </td>
+
+                                <td>
+                                    <%= employee.full_name %>
+                                </td>
+
+                                <td>
+                                    <%= employee.gender %>
+                                </td>
+
+                                <td>
+                                    <%= employee.email %>
+                                </td>
+
+                                <td>
+                                    <%= employee.phone_number %>
+                                </td>
+
+                                <td>
+                                    <%= employee.city %>
+                                </td>
+
+                                <td>
+                                    <%= employee.division %>
+                                </td>
+
+                                <td>
+                                    <%= employee.position %>
+                                </td>
+
+                                <td>
+
+                                    <% if(employee.employment_status === "Active") { %>
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    <% } else if(employee.employment_status === "Inactive") { %>
+
+                                        <span class="badge bg-warning text-dark">
+                                            Inactive
+                                        </span>
+
+                                    <% } else { %>
+
+                                        <span class="badge bg-danger">
+                                            Resigned
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                                <td>
+                                    <%= new Date(employee.join_date).toLocaleDateString('id-ID') %>
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a
+                                      href="/employee/detail/<%= employee.id %>"
+                                      class="btn btn-info btn-sm action-btn"
+                                    >
+                                        Detail
+                                    </a>
+
+                                    <% if(user.role === "Admin") { %>
+
+                                    <br>
+
+                                    <a
+                                      href="/employee/edit/<%= employee.id %>"
+                                      class="btn btn-warning btn-sm action-btn"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <br>
+
+                                    <a
+                                      href="/employee/delete/<%= employee.id %>"
+                                      class="btn btn-danger btn-sm action-btn"
+                                      onclick="return confirm('Yakin ingin menghapus data?')"
+                                    >
+                                        Delete
+                                    </a>
+
+                                    <% } %>
+
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <tr>
+
+                            <td
+                              colspan="12"
+                              class="text-center text-muted"
+                            >
+
+                                Data employee tidak ditemukan
+
+                            </td>
+
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PAGINATION -->
+        <div
+          class="d-flex justify-content-center gap-3 mt-4"
+        >
+
+            <% if(currentPage > 1) { %>
+
+                <a
+                  href="/employee?page=<%= currentPage - 1 %>&search=<%= search %>"
+                  class="btn btn-outline-primary"
+                >
+                    Prev
+                </a>
+
+            <% } %>
+
+            <span class="fw-bold mt-2">
+
+                Page <%= currentPage %>
+                of
+                <%= totalPages %>
+
+            </span>
+
+            <% if(currentPage < totalPages) { %>
+
+                <a
+                  href="/employee?page=<%= currentPage + 1 %>&search=<%= search %>"
+                  class="btn btn-outline-primary"
+                >
+                    Next
+                </a>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
